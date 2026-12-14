@@ -1,1 +1,279 @@
 
+/* THE LAST NIGHT */
+/* Build: 2026-12-14.2 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #050609;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.movie-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #22252c 0%,
+      #101116 45%,
+      #050609 100%
+    );
+}
+
+.screen {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 560px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #34363d;
+  background: rgba(10, 11, 15, 0.94);
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.8);
+  padding: 35px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* TITLE SCREEN */
+
+#titleScreen {
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.45),
+      rgba(0, 0, 0, 0.92)
+    ),
+    radial-gradient(
+      circle at center,
+      #343b47,
+      #11131a 55%,
+      #050609
+    );
+}
+
+.small-title {
+  color: #a7a7ad;
+  font-size: 13px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(42px, 9vw, 88px);
+  letter-spacing: 7px;
+  color: #e8e8e8;
+  text-shadow: 0 0 20px #8c1111;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 17px;
+  font-style: italic;
+  margin-bottom: 45px;
+}
+
+.footer-text {
+  position: absolute;
+  bottom: 25px;
+  color: #666;
+  font-size: 12px;
+}
+
+/* BUTTONS */
+
+button {
+  background: #811b22;
+  border: 1px solid #bd343d;
+  color: white;
+  padding: 15px 32px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+button:hover {
+  background: #b3232d;
+  transform: scale(1.04);
+}
+
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+/* MOVIE SCREEN */
+
+#movieScreen {
+  justify-content: space-between;
+  gap: 20px;
+  background: #080a0e;
+}
+
+#scene {
+  width: 100%;
+  min-height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(5, 8, 14, 0.2),
+      rgba(0, 0, 0, 0.85)
+    ),
+    radial-gradient(
+      ellipse at 50% 65%,
+      #343d46 0%,
+      #171d26 35%,
+      #080a0e 75%
+    );
+  border: 1px solid #363b43;
+}
+
+#scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.035) 50%,
+      transparent 70%
+    );
+  animation: atmosphere 8s ease-in-out infinite alternate;
+}
+
+#sceneContent {
+  position: relative;
+  z-index: 1;
+  padding: 25px;
+}
+
+#sceneNumber {
+  color: #b42d35;
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+#sceneTitle {
+  font-size: clamp(27px, 5vw, 45px);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 15px black;
+}
+
+#sceneDescription {
+  color: #c4c4c4;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+/* DIALOGUE */
+
+.dialogue-box {
+  width: 100%;
+  min-height: 75px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #14161c;
+  border-left: 4px solid #a52830;
+}
+
+#dialogue {
+  color: #e0e0e0;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* CONTROLS */
+
+.controls {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* ATMOSPHERE */
+
+@keyframes atmosphere {
+  from {
+    transform: translateX(-3%);
+    opacity: 0.3;
+  }
+
+  to {
+    transform: translateX(3%);
+    opacity: 0.8;
+  }
+}
+
+/* CHROMEBOOK AND MOBILE SUPPORT */
+
+@media (max-width: 650px) {
+  .movie-container {
+    padding: 10px;
+  }
+
+  .screen {
+    min-height: 520px;
+    padding: 18px;
+  }
+
+  #scene {
+    min-height: 280px;
+  }
+
+  h1 {
+    letter-spacing: 3px;
+  }
+
+  .small-title {
+    letter-spacing: 2px;
+  }
+
+  button {
+    padding: 13px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
